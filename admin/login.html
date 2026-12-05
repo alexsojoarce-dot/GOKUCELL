@@ -1,3 +1,73 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#262B40"><title>Iniciar sesión | GOKUCELL</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/estilos.css"></head>
-<body class="gc-login-body"><main class="gc-login-layout"><section class="gc-login-aside"><a class="gc-login-brand" href="../index.html"><strong>GOKUCELL</strong><span>SERVICIO TÉCNICO CELULARES</span></a><div class="gc-login-aside-copy"><span class="gc-login-kicker">PANEL ADMINISTRATIVO</span><h1>Todo tu negocio,<br><em>en un solo lugar.</em></h1><p>Administrá reparaciones, productos, garantías y reportes desde un espacio organizado.</p></div><div class="gc-login-aside-foot">TECNOLOGÍA · SERVICIO · CONFIANZA</div></section><section class="gc-login-main"><a class="gc-login-back" href="../index.html">← Volver al sitio</a><div class="gc-login-card"><div class="gc-login-symbol">G</div><span class="gc-login-kicker">BIENVENIDO DE NUEVO</span><h2>Iniciar sesión</h2><p class="gc-login-subtitle">Ingresá tus credenciales para acceder al panel.</p><form id="gcLoginForm" novalidate><label for="loginUser">Usuario</label><div class="gc-login-input-wrap"><span>♙</span><input id="loginUser" name="username" autocomplete="username" placeholder="Tu usuario" required></div><label for="loginPassword">Contraseña</label><div class="gc-login-input-wrap"><span>▣</span><input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required><button type="button" id="togglePassword" aria-label="Mostrar contraseña">◉</button></div><p class="gc-login-error" id="loginError" role="alert" aria-live="polite"></p><button class="gc-login-submit" type="submit">Ingresar al panel <span>→</span></button></form><div class="gc-login-demo"><strong>Acceso de demostración</strong><span>Usuario: <b>admin</b></span><span>Contraseña: <b>Goku2026!</b></span></div><p class="gc-login-note">Prototipo Front End: estas credenciales son únicamente de demostración. La autenticación segura se implementará con PHP y MySQL.</p></div><footer class="gc-login-footer">© GOKUCELL · SERVICIO TÉCNICO CELULARES</footer></section></main><script src="../js/auth.js"></script><script src="../js/movimiento.js"></script></body></html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex">
+  <title>Iniciar sesión | GOKUCELL</title>
+  <link rel="apple-touch-icon" href="../img/app/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="../img/app/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="gc-login-body">
+<main class="gc-login-layout">
+
+  <section class="gc-login-aside" aria-label="GOKUCELL">
+    <a class="gc-login-brand" href="../index.html">
+      <img class="gc-brand-logo" src="../img/marca/logo-goku-blanco.png" alt="" width="40" height="40">
+      <span class="gc-login-brand-text"><strong>GOKUCELL</strong><span>SERVICIO TÉCNICO CELULARES</span></span>
+    </a>
+    <div class="gc-login-aside-copy">
+      <span class="gc-login-kicker">Panel administrativo</span>
+      <h1>Todo tu negocio.<br><em>En un solo lugar.</em></h1>
+    </div>
+  </section>
+
+  <section class="gc-login-main">
+    <a class="gc-login-back" href="../index.html">‹ Volver al sitio</a>
+
+    <div class="gc-login-card" id="gcLoginCard">
+      <div class="gc-login-symbol" aria-hidden="true"><svg class="gc-login-icon" viewBox="0 0 512 512" aria-hidden="true"><use href="../img/iconos.svg#acceso-panel"/></svg></div>
+      <span class="gc-login-kicker">Bienvenido de nuevo</span>
+      <h2>Iniciar sesión</h2>
+
+      <form id="gcLoginForm" novalidate>
+        <label for="loginUser">Usuario</label>
+        <div class="gc-login-input-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#usuario"/></svg>
+          <input id="loginUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Tu usuario" maxlength="50" required>
+        </div>
+
+        <label for="loginPassword">Contraseña</label>
+        <div class="gc-login-input-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#candado"/></svg>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+          <button type="button" id="togglePassword" aria-label="Mostrar contraseña" data-visible="false">
+            <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#ojo"/></svg>
+            <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#ojo-tachado"/></svg>
+          </button>
+        </div>
+        <p class="gc-login-caps" id="capsWarning" role="status">Bloq Mayús está activado.</p>
+
+        <p class="gc-login-error" id="loginError" role="alert" aria-live="polite"></p>
+
+        <button class="gc-login-submit" type="submit">
+          <span class="label">Ingresar al panel</span>
+          <span class="arrow" aria-hidden="true">→</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+    </div>
+
+    <footer class="gc-login-footer">© GOKUCELL · Servicio técnico celulares</footer>
+  </section>
+
+</main>
+<script src="../js/comun/api.js"></script>
+<script src="../js/panel/sesion.js"></script>
+</body>
+</html>

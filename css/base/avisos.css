@@ -1,0 +1,28 @@
+/* base/avisos.css — Avisos (toast), visor de fotos y barra de progreso de lectura. */
+
+.gc-toast-root{position:fixed;left:50%;bottom:24px;z-index:1000;transform:translateX(-50%);display:grid;gap:8px;width:min(440px,calc(100% - 32px));pointer-events:none}
+.gc-toast{
+  pointer-events:auto;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:var(--r-card-sm);
+  background:rgba(29,29,31,.9);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  color:var(--silk);font-size:14px;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .22s var(--ease),transform .22s var(--ease)
+}
+.gc-toast-visible{opacity:1;transform:none}
+.gc-toast-mark{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--graphite)}
+.gc-toast-message{flex:1}
+.gc-toast-close{width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--ash);font-size:18px}
+.gc-toast-close:hover{background:var(--smoke);color:var(--white)}
+.gc-lightbox{position:fixed;inset:0;z-index:900;display:none;place-items:center;padding:24px}
+.gc-lightbox-open{display:grid;animation:gc-fade .2s var(--ease)}
+.gc-lightbox-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.gc-lightbox-panel{position:relative;max-width:min(760px,100%);background:var(--white);border-radius:var(--r-card);padding:28px;animation:gc-modal-in .3s var(--ease)}
+.gc-lightbox-image{max-height:72vh;width:auto;margin:0 auto;object-fit:contain}
+.gc-lightbox-caption{margin-top:14px;text-align:center;color:var(--charcoal);font-weight:600}
+.gc-lightbox-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:var(--silk);color:#6e6e73;font-size:22px;z-index:1}
+.gc-lightbox-close:hover{background:#e8e8ed}
+body.gc-lightbox-active{overflow:hidden}
+.gc-scroll-progress{position:fixed;left:0;top:0;z-index:1200;width:100%;height:2px;pointer-events:none}
+.gc-scroll-progress span{display:block;height:100%;background:var(--blue);transform:scaleX(0);transform-origin:left}
+/* Ajustes finos de la app en el teléfono */
+@media (max-width:900px){
+  .admin-body .gc-toast-root{bottom:calc(84px + env(safe-area-inset-bottom))}
+}

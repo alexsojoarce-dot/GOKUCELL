@@ -1,0 +1,28 @@
+/* panel/reportes.css — Pantalla Reportes: ingresos, gráfico y detalle. */
+
+.report-content{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.report-block{background:var(--silk);border-radius:var(--r-card-sm);padding:22px}
+.report-block h3{font-size:17px;margin-bottom:18px}
+.report-bars{display:grid;gap:14px}
+.report-bar-row{display:grid;grid-template-columns:130px 1fr 32px;align-items:center;gap:12px;font-size:13px}
+.report-bar-row span{color:#424245}
+.report-bar-row strong{text-align:right;font-variant-numeric:tabular-nums}
+.report-bar-track{height:8px;border-radius:var(--r-pill);background:#e3e3e8;overflow:hidden}
+.report-bar-track i{display:block;height:100%;width:0;border-radius:inherit;background:var(--charcoal);transition:width .9s var(--ease)}
+.report-summary-list{display:grid;gap:4px}
+.report-summary-list div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--hairline-light);font-size:14px}
+.report-summary-list div:last-child{border-bottom:0}
+.report-summary-list span{color:#424245}
+.report-summary-list strong{font-variant-numeric:tabular-nums}
+@media (max-width:1100px){
+  .report-content{grid-template-columns:1fr 1fr}
+  .report-content .report-block:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .report-content{grid-template-columns:1fr}
+  .report-bar-row{grid-template-columns:110px 1fr 28px}
+}
+@media (max-width:700px){
+  .report-panel .phone-filters{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .report-panel .phone-filters .admin-primary-btn{grid-column:1/-1}
+}

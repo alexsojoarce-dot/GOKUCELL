@@ -1,0 +1,31 @@
+/* publico/paginas.css — Páginas internas: Servicio técnico, Contacto. */
+
+.page-hero{padding:clamp(64px,9vw,112px) 0 clamp(40px,6vw,64px)}
+.page-hero h1{font-size:clamp(44px,7vw,80px);line-height:1.05;letter-spacing:-.015em}
+.page-hero p{margin-top:16px;max-width:620px;font-size:21px;line-height:1.38;letter-spacing:.011em;color:var(--ash)}
+.content-section{padding:0 0 var(--section)}
+.content-grid,.contact-page-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:stretch}
+.content-card{background:var(--charcoal);border-radius:var(--r-card);padding:clamp(28px,4vw,44px);display:flex;flex-direction:column;overflow:hidden}
+.content-card h2{font-size:clamp(26px,3vw,32px);line-height:1.13;letter-spacing:.004em;margin:12px 0 14px}
+.content-card p{color:var(--ash)}
+.content-card .btn{align-self:flex-start;margin-top:28px}
+.content-card .muted{margin-top:18px;font-size:14px}
+.content-card-image{padding:0}
+.content-card-image img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.content-card-image>div{padding:clamp(28px,4vw,44px)}
+.simple-list{margin:0;padding:0;list-style:none;counter-reset:paso;display:grid;gap:14px}
+.simple-list li{position:relative;padding-left:40px;color:var(--platinum)}
+ol.simple-list li::before{counter-increment:paso;content:counter(paso);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;background:var(--smoke);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--silk)}
+ul.simple-list li::before{content:"";position:absolute;left:9px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--ash)}
+.contact-info{display:grid;gap:12px;margin-top:8px}
+.contact-item{display:flex;align-items:center;gap:16px;padding:18px;border-radius:var(--r-card-sm);background:var(--black)}
+.contact-icon{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--smoke);color:var(--silk);font-weight:600}
+.contact-icon svg{width:20px;height:20px}
+.contact-item small{display:block;font-size:12px;color:var(--ash)}
+.contact-item strong{font-size:21px;font-weight:600;letter-spacing:.011em;color:var(--silk)}
+.contact-whatsapp-link{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.contact-whatsapp-link span{color:var(--link);font-size:14px}
+.contact-whatsapp-link:hover span{text-decoration:underline}
+@media (max-width:640px){
+  .page-hero p{font-size:18px}
+}

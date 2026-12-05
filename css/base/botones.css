@@ -1,0 +1,19 @@
+/* base/botones.css — Botones y enlaces con forma de botón. */
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:11px 22px;border:0;border-radius:var(--r-pill);
+  font-size:17px;font-weight:400;letter-spacing:-.022em;line-height:1.18;white-space:nowrap;
+  transition:background-color .2s var(--ease),color .2s var(--ease),filter .2s var(--ease),transform .2s var(--ease);
+}
+.btn:active{transform:scale(.98)}
+.btn span{font-size:14px;opacity:.9}
+.btn-primary{background:var(--blue);color:var(--white)}
+.btn-primary:hover{background:var(--blue-hover)}
+.btn-secondary{background:transparent;color:var(--link);padding-inline:6px}
+.btn-secondary:hover{text-decoration:underline}
+.btn-light{background:var(--silk);color:var(--charcoal)}
+.btn-light:hover{background:var(--white)}
+.text-link,.card-link{display:inline-flex;align-items:center;gap:4px;color:var(--link);font-size:17px}
+.text-link:hover,.card-link:hover{text-decoration:underline}
+.text-link b,.card-link b{font-weight:400;font-size:.85em}

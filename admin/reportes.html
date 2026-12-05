@@ -1,28 +1,67 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reportes | GOKUCELL</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/estilos.css"><script src="../js/auth.js"></script></head><body class="admin-body">
-<div class="admin-shell"><aside class="admin-sidebar" aria-label="Menú administrativo">
-<a class="brand admin-brand" href="index.html" aria-label="GOKUCELL, inicio del panel"><span><strong>GOKUCELL</strong><small>PANEL ADMINISTRATIVO</small></span></a>
-<div class="admin-store"><i class="store-status"></i>Panel del negocio</div><div class="admin-label">MENÚ PRINCIPAL</div>
-<nav class="admin-menu">
-<a href="index.html"><span>▦</span>Resumen</a><a href="telefonos.html"><span>▣</span>Teléfonos</a>
-<a href="inventario.html" class=""><span>▤</span>Inventario</a>
-<a href="garantias.html" class=""><span>◇</span>Garantías</a><a href="reportes.html" class="active"><span>▥</span>Reportes</a></nav>
-<div class="admin-label">SISTEMA</div><nav class="admin-menu"><a href="../index.html"><span>↗</span>Ver sitio público</a><a href="#" data-gc-logout><span>⇥</span>Cerrar sesión</a></nav></aside>
-<main class="admin-main"><header class="admin-top"><button class="admin-mobile-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button><div class="admin-breadcrumb"><a href="index.html">GOKUCELL</a><b>/</b>Reportes</div>
-<div class="admin-user"><span class="user-avatar">G</span><span><strong>Administrador</strong><small>Cuenta local</small></span></div></header>
-<section class="admin-welcome"><div><div class="eyebrow"><i></i>MÓDULO DE GESTIÓN</div><h1>Reportes</h1><p>Consultá resúmenes de la actividad del negocio.</p></div></section>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex">
+  <title>Reportes | GOKUCELL</title>
+  <link rel="icon" type="image/png" href="../img/app/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/panel-oscuro.css">
+  <script src="../js/panel/sesion.js"></script>
+</head>
+<body class="admin-body">
+<div class="admin-shell">
+  <aside class="admin-sidebar" aria-label="Menú administrativo">
+    <a class="brand admin-brand" href="index.html" aria-label="GOKUCELL, inicio del panel"><span><strong>GOKUCELL</strong><small>PANEL ADMINISTRATIVO</small></span></a>
+    <div class="admin-store"><i class="store-status"></i>Conectado a la base de datos</div>
+    <div class="admin-label">Menú principal</div>
+    <nav class="admin-menu">
+      <a href="index.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#resumen"/></svg></span>Resumen</a>
+      <a href="telefonos.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#telefono"/></svg></span>Teléfonos</a>
+      <a href="inventario.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#inventario"/></svg></span>Inventario</a>
+      <a href="garantias.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#garantia"/></svg></span>Garantías</a>
+      <a class="active" aria-current="page" href="reportes.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#reportes"/></svg></span>Reportes</a>
+    </nav>
+    <div class="admin-label">Sistema</div>
+    <nav class="admin-menu">
+      <a href="../index.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#abrir-sitio"/></svg></span>Ver sitio público</a>
+      <a href="#" data-gc-logout><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#cerrar-sesion"/></svg></span>Cerrar sesión</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="sidebar-avatar">G</div><div><strong>Administrador</strong><small>Sesión activa</small></div></div>
+  </aside>
 
-<section class="phone-stat-grid"><article class="phone-stat"><span class="phone-stat-icon blue">▣</span><div><small>Equipos registrados</small><strong id="repPhones">0</strong></div></article><article class="phone-stat"><span class="phone-stat-icon green">▤</span><div><small>Productos en inventario</small><strong id="repProducts">0</strong></div></article><article class="phone-stat"><span class="phone-stat-icon purple">♙</span><div><small>Teléfonos entregados</small><strong id="repDelivered">0</strong></div></article><article class="phone-stat"><span class="phone-stat-icon orange">◇</span><div><small>Garantías vigentes</small><strong id="repWarranties">0</strong></div></article></section>
-<section class="admin-panel report-panel"><div class="phone-toolbar"><div><h2>Resumen de actividad</h2><p>Indicadores calculados a partir de los registros de este navegador.</p></div><div class="phone-filters"><button class="phone-secondary-btn" id="refreshReports" type="button">↻ Actualizar</button><button class="admin-primary-btn" id="printReports" type="button">Imprimir / Guardar PDF</button></div></div>
+  <main class="admin-main">
+    <header class="admin-top">
+      <button class="admin-mobile-toggle" type="button" data-nav-toggle aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#menu"/></svg></button>
+      <div class="admin-breadcrumb"><a href="index.html">GOKUCELL</a><b>/</b>Reportes</div>
+      <div class="admin-user"><span class="user-avatar">G</span><span><strong>Administrador</strong><small>GOKUCELL</small></span></div>
+    </header>
+
+    <section class="admin-welcome"><div><div class="eyebrow">Módulo de gestión</div><h1>Reportes</h1></div></section>
+
+<section class="phone-stat-grid"><article class="phone-stat"><span class="phone-stat-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#telefono"/></svg></span><div><small>Equipos registrados</small><strong id="repPhones">0</strong></div></article><article class="phone-stat"><span class="phone-stat-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#inventario"/></svg></span><div><small>Productos en inventario</small><strong id="repProducts">0</strong></div></article><article class="phone-stat"><span class="phone-stat-icon purple"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#usuario"/></svg></span><div><small>Teléfonos entregados</small><strong id="repDelivered">0</strong></div></article><article class="phone-stat"><span class="phone-stat-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#garantia"/></svg></span><div><small>Garantías vigentes</small><strong id="repWarranties">0</strong></div></article></section>
+<section class="admin-panel report-panel"><div class="phone-toolbar"><div><h2>Resumen de actividad</h2></div><div class="phone-filters"><button class="phone-secondary-btn" id="refreshReports" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#actualizar"/></svg> Actualizar</button><button class="admin-primary-btn" id="printReports" type="button">Imprimir / Guardar PDF</button></div></div>
 <div class="report-content"><div class="report-block"><h3>Estado de los teléfonos</h3><div id="phoneReport" class="report-bars"></div></div><div class="report-block"><h3>Inventario y alertas</h3><div id="stockReport" class="report-summary-list"></div></div><div class="report-block"><h3>Garantías</h3><div id="warrantyReport" class="report-summary-list"></div></div></div>
 </section>
-<div class="admin-footer-note"><i class="note-dot"></i>Los reportes reflejan los datos de prueba almacenados localmente. Se conectarán a MySQL en la siguiente etapa.</div>
-</main></div>
-<script src="../js/api.js"></script>
-<script src="../js/ui-effects.js"></script>
-<script src="../js/reportes.js"></script>
+  </main>
+</div>
 
-<script src="../js/admin-nav.js"></script><script src="../js/movimiento.js"></script></body></html>
+<nav class="admin-tabbar" aria-label="Navegación rápida">
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#inicio"/></svg><span>Inicio</span></a>
+  <a href="telefonos.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#telefono"/></svg><span>Teléfonos</span></a>
+  <a href="inventario.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#inventario"/></svg><span>Inventario</span></a>
+  <a href="garantias.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#garantia"/></svg><span>Garantías</span></a>
+  <button type="button" data-nav-toggle aria-label="Más opciones" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#mas-opciones"/></svg><span>Más</span></button>
+</nav>
+
+<script src="../js/comun/api.js"></script>
+<script src="../js/comun/efectos.js"></script>
+<script src="../js/panel/reportes.js"></script>
+<script src="../js/panel/menu.js"></script>
+<script src="../js/comun/movimiento.js"></script>
+</body>
+</html>

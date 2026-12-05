@@ -1,0 +1,24 @@
+/* base/movimiento.css — Animaciones y transiciones. */
+
+/* Transición entre páginas solo en computadora: en teléfonos se cancela al
+   cambiar el tamaño de la pantalla (teclado, barra del navegador) */
+@media (min-width:901px){
+@view-transition{navigation:auto}
+  ::view-transition-old(root){animation:gc-fade-out .18s ease both}
+  ::view-transition-new(root){animation:gc-fade .28s var(--ease) both}
+}
+.gc-motion-ready [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.gc-motion-ready [data-reveal].gc-visible{opacity:1;transform:none}
+.gc-row-enter{animation:gc-fade-up .35s var(--ease) both}
+@keyframes gc-fade{from{opacity:0}to{opacity:1}}
+@keyframes gc-fade-out{to{opacity:0}}
+@keyframes gc-fade-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes gc-hero-img{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes gc-modal-in{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes gc-spin{to{transform:rotate(360deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .gc-motion-ready [data-reveal]{opacity:1!important;transform:none!important}
+}
+@keyframes gc-sheet-up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}

@@ -1,0 +1,19 @@
+/* impresion.css — Impresión (reportes): se imprime en blanco, sin menús. */
+
+@media print{
+  .admin-sidebar,
+.admin-top,
+.admin-welcome .admin-primary-btn,
+.phone-filters,
+.gc-toast-root,
+.gc-scroll-progress,
+.admin-tabbar{display:none!important}
+  .report-content{grid-template-columns:1fr 1fr!important}
+  .report-bar-track i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .admin-shell{display:block}
+  .admin-body,.admin-main{background:#fff;padding:0}
+  .admin-panel,.report-block,.phone-stat{break-inside:avoid;border:1px solid #ddd}
+  .gc-motion-ready [data-reveal]{opacity:1!important;transform:none!important}
+}
+.page-hero h1 span{color:var(--ash)}
+.page-hero .eyebrow{font-size:17px}

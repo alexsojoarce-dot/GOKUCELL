@@ -1,0 +1,84 @@
+/* panel/login.css — Inicio de sesión del panel (admin/login.html). */
+
+.gc-login-body{background:var(--black);min-height:100vh}
+.gc-login-layout{position:relative;display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+.gc-login-aside{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:40px;overflow:hidden;isolation:isolate}
+.gc-login-aside::before{content:"";position:absolute;inset:16px;z-index:-2;border-radius:var(--r-card);background:url("../../img/taller-tecnico.jpg") center 35%/cover}
+.gc-login-aside::after{content:"";position:absolute;inset:16px;z-index:-1;border-radius:var(--r-card);background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.88) 100%)}
+.gc-login-brand{padding:12px 16px;display:flex;flex-direction:column;line-height:1}
+.gc-login-brand strong{font-size:17px;font-weight:600;letter-spacing:.02em;color:var(--white)}
+.gc-login-brand span{font-size:9px;letter-spacing:.14em;color:rgba(255,255,255,.7);margin-top:4px}
+.gc-login-aside-copy{padding:0 16px 8px}
+.gc-login-aside-copy .gc-login-kicker{color:rgba(255,255,255,.75)}
+.gc-login-aside h1{font-size:clamp(38px,4.4vw,56px);line-height:1.07;letter-spacing:-.005em;color:var(--white);margin:10px 0 14px}
+.gc-login-aside h1 em{font-style:normal;color:rgba(255,255,255,.6)}
+.gc-login-aside-copy p{color:rgba(255,255,255,.75);max-width:440px}
+.gc-login-kicker{display:block;font-size:14px;font-weight:600;color:var(--ash)}
+.gc-login-main{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;position:relative}
+.gc-login-back{position:absolute;top:32px;right:40px;color:var(--link);font-size:14px}
+.gc-login-back:hover{text-decoration:underline}
+.gc-login-card{width:min(400px,100%);text-align:center}
+.gc-login-symbol{
+  width:72px;height:72px;margin:0 auto 26px;border-radius:22%;display:grid;place-items:center;
+  background:var(--spectrum);color:var(--white);font-family:var(--font-display);font-size:34px;font-weight:600;letter-spacing:-.02em
+}
+.gc-login-card h2{font-size:40px;line-height:1.1;margin:6px 0 10px;color:var(--silk)}
+#gcLoginForm{text-align:left;display:grid}
+#gcLoginForm label{font-size:12px;color:var(--ash);margin:0 0 8px 20px}
+.gc-login-input-wrap{position:relative;display:flex;align-items:center;margin-bottom:18px}
+.gc-login-input-wrap>svg{position:absolute;left:20px;width:18px;height:18px;color:var(--ash);pointer-events:none}
+.gc-login-input-wrap input{
+  width:100%;height:56px;padding:0 54px 0 50px;border-radius:var(--r-pill);
+  background:var(--charcoal);border:1px solid var(--graphite);color:var(--silk);font-size:17px;
+  transition:border-color .2s,box-shadow .2s,background-color .2s;
+}
+.gc-login-input-wrap input::placeholder{color:var(--ash)}
+.gc-login-input-wrap input:hover{border-color:#5a5a5e}
+.gc-login-input-wrap input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,113,227,.3)}
+.gc-login-input-wrap input:-webkit-autofill{-webkit-text-fill-color:var(--silk);-webkit-box-shadow:0 0 0 100px var(--charcoal) inset;caret-color:var(--silk)}
+#togglePassword{position:absolute;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--ash);display:grid;place-items:center;transition:color .2s,background .2s}
+#togglePassword:hover{color:var(--silk);background:var(--smoke)}
+#togglePassword svg{width:19px;height:19px}
+#togglePassword .eye-off{display:none}
+#togglePassword[data-visible="true"] .eye-on{display:none}
+#togglePassword[data-visible="true"] .eye-off{display:block}
+.gc-login-caps{display:none;font-size:12px;color:var(--ash);margin:-10px 0 14px 20px}
+.gc-login-error{min-height:20px;margin:0 0 10px 20px;font-size:14px;color:#ff6961}
+.gc-login-error:empty{min-height:0;margin:0}
+.gc-login-submit{
+  height:56px;margin-top:8px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--white);
+  font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .2s,opacity .2s,transform .2s
+}
+.gc-login-submit:hover{background:var(--blue-hover)}
+.gc-login-submit:active{transform:scale(.985)}
+.gc-login-submit:disabled{opacity:.6;cursor:progress}
+.gc-login-submit .spinner{display:none;width:18px;height:18px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:gc-spin .8s linear infinite}
+.gc-login-footer{position:absolute;bottom:28px;font-size:12px;color:var(--graphite);letter-spacing:.02em}
+.admin-body .gc-scroll-progress,.gc-login-body .gc-scroll-progress{display:none}
+.gc-login-card{animation:gc-fade-up .7s var(--ease) both}
+@media (max-width:960px){
+  .gc-login-layout{grid-template-columns:1fr}
+  .gc-login-aside{min-height:300px;padding:28px}
+  .gc-login-aside::before,.gc-login-aside::after{inset:12px}
+  .gc-login-aside h1{font-size:34px}
+  .gc-login-aside-copy p{display:none}
+  .gc-login-aside::before{background-size:auto 135%;background-position:88% 30%}
+  .gc-login-main{position:static;padding:48px 22px 88px}
+  .gc-login-back{top:30px;right:30px;color:var(--white);z-index:2;padding:6px 14px;border-radius:9999px;background:rgba(66,66,69,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+}
+/* Logo en la portada del login (sobre la foto) */
+.gc-login-brand{flex-direction:row!important;align-items:center;gap:12px}
+.gc-login-brand>span,.gc-login-brand>strong{display:block}
+.gc-brand-logo{width:40px;height:40px;flex:none}
+/* Ícono de inicio de sesión (blanco sobre el fondo negro) */
+.gc-login-symbol{width:112px;height:112px;margin:0 auto 22px;background:none;border-radius:0;color:var(--white)}
+.gc-login-icon{width:100%;height:100%;display:block}
+@media (max-width:960px){
+  .gc-login-symbol{width:88px;height:88px}
+}
+.gc-login-brand-text{display:flex!important;flex-direction:column;line-height:1}
+.gc-login-brand-text strong{font-size:17px;font-weight:600;letter-spacing:.02em;color:var(--white)}
+.gc-login-brand-text span{font-size:9px;letter-spacing:.14em;color:rgba(255,255,255,.7);margin-top:4px}
+/* Sin textos explicativos: no dejar espacios vacíos */
+.phone-empty small:empty,.empty-row small:empty,.gc-login-error:empty{display:none}
+.gc-login-card h2{margin-bottom:30px}

@@ -1,0 +1,47 @@
+@media screen{
+  /* Fondo general, letra y controles nativos (listas, calendario, barras) en oscuro */
+  
+  body.admin-body{background:#000;color:#f5f5f7;color-scheme:dark}
+  body.admin-body h1,body.admin-body h2,body.admin-body h3,body.admin-body strong{color:inherit}
+  /* Barra superior de vidrio oscuro */
+  
+  body.admin-body .admin-top{background:rgba(0,0,0,.72);border-bottom-color:rgba(255,255,255,.1)}
+  body.admin-body .admin-mobile-toggle{color:#f5f5f7}
+  body.admin-body .admin-mobile-toggle:hover{background:rgba(255,255,255,.08)}
+  body.admin-body .admin-breadcrumb b{color:#636366}
+  body.admin-body .admin-breadcrumb a:hover{color:#f5f5f7}
+  /* Tarjetas: un borde muy fino para separarlas del fondo negro */
+  
+  body.admin-body .admin-stat-card,body.admin-body .admin-panel,body.admin-body .phone-stat{border:1px solid rgba(255,255,255,.06)}
+  /* Botones azules y elementos con letra blanca: siguen blancos */
+  
+  body.admin-body .admin-primary-btn,
+body.admin-body .ticket-copy-btn{color:#fff}
+  body.admin-body .admin-primary-btn{background:#0071e3}
+  body.admin-body .admin-primary-btn:hover{background:#0077ed}
+  body.admin-body .user-avatar{background:#3a3a3c;color:#f5f5f7}
+  /* Campos de formulario: un tono más claro que la tarjeta para que se distingan */
+  
+  body.admin-body input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),
+body.admin-body select,
+body.admin-body textarea{background-color:#2c2c2e;color:#f5f5f7;border-color:#3a3a3c}
+  body.admin-body input::placeholder,body.admin-body textarea::placeholder{color:#8e8e93}
+  body.admin-body input:focus,body.admin-body select:focus,body.admin-body textarea:focus{border-color:#0a84ff;box-shadow:0 0 0 4px rgba(10,132,255,.25)}
+  body.admin-body input[readonly]{background-color:#232325}
+  /* Ventanas, avisos y menú inferior del teléfono */
+  
+  body.admin-body .phone-modal-backdrop,body.admin-body .gc-lightbox-open{background:rgba(0,0,0,.7)}
+  body.admin-body .admin-tabbar{background:rgba(18,18,20,.88);border-top-color:rgba(255,255,255,.1)}
+  body.admin-body .admin-tabbar a,body.admin-body .admin-tabbar button{color:#8e8e93}
+  body.admin-body .admin-tabbar a.active{color:#4aa3ff}
+  /* Tablas */
+  
+  body.admin-body .admin-table th{color:#8e8e93}
+  body.admin-body .admin-table tbody tr:hover td{background:#232325}
+  /* Imágenes de los teléfonos sobre fondo oscuro */
+  
+  body.admin-body .phone-device-cell img{background:#2c2c2e}
+  /* Barra de desplazamiento */
+  
+  body.admin-body{scrollbar-color:#48484a #000}
+}
