@@ -28,6 +28,7 @@
     </nav>
     <div class="admin-label">Sistema</div>
     <nav class="admin-menu">
+      <a href="usuarios.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#usuario"/></svg></span>Usuarios</a>
       <a href="../index.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#abrir-sitio"/></svg></span>Ver sitio público</a>
       <a href="#" data-gc-logout><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#cerrar-sesion"/></svg></span>Cerrar sesión</a>
     </nav>
@@ -45,23 +46,20 @@
 
 <section class="phone-stat-grid">
  <article class="phone-stat"><span class="phone-stat-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#inventario"/></svg></span><div><small>Productos registrados</small><strong id="invTotal">0</strong></div></article>
- <article class="phone-stat"><span class="phone-stat-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#alerta"/></svg></span><div><small>Stock bajo</small><strong id="invLow">0</strong></div></article>
- <article class="phone-stat"><span class="phone-stat-icon purple"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#dinero"/></svg></span><div><small>Valor del inventario</small><strong id="invValue">₡0</strong></div></article>
- <article class="phone-stat"><span class="phone-stat-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#listo"/></svg></span><div><small>Disponibles</small><strong id="invAvailable">0</strong></div></article>
+ <article class="phone-stat"><span class="phone-stat-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#dinero"/></svg></span><div><small>Con precio</small><strong id="invPriced">0</strong></div></article>
+ <article class="phone-stat"><span class="phone-stat-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#alerta"/></svg></span><div><small>Sin precio</small><strong id="invNoPrice">0</strong></div></article>
+ <article class="phone-stat"><span class="phone-stat-icon purple"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#capas"/></svg></span><div><small>Categorías</small><strong id="invCats">0</strong></div></article>
 </section>
 <section class="admin-panel phone-list-panel"><div class="phone-toolbar"><div><h2>Productos y accesorios</h2></div><div class="phone-filters"><label class="phone-search"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#buscar"/></svg></span><input id="invSearch" type="search" placeholder="Buscar producto o código..."></label><select id="invCategory"><option value="">Todas las categorías</option><option>Estuches</option><option>Cargadores</option><option>Cables</option><option>Audífonos</option><option>Protectores</option><option>Power banks</option><option>Bocinas</option><option>Cargadores inalámbricos</option><option>Pilas</option><option>Repuestos</option><option>Otros</option></select></div></div>
-<div class="phone-table-wrap"><table class="admin-table phone-table" id="invTable"><thead><tr><th>PRODUCTO</th><th>CÓDIGO</th><th>CATEGORÍA</th><th>EXISTENCIAS</th><th>PRECIO VENTA</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody id="invRows"></tbody></table></div>
+<div class="phone-table-wrap"><table class="admin-table phone-table" id="invTable"><thead><tr><th>PRODUCTO</th><th>CÓDIGO</th><th>CATEGORÍA</th><th>PRECIO EN LA PÁGINA</th><th>ACCIONES</th></tr></thead><tbody id="invRows"></tbody></table></div>
 <div class="phone-empty" id="invEmpty"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#inventario"/></svg></span><strong>No hay productos registrados</strong><small></small><button class="admin-primary-btn" id="invEmptyAdd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#agregar"/></svg> Agregar producto</button></div></section>
-<div class="phone-modal-backdrop" id="invModal" aria-hidden="true"><section class="phone-modal" role="dialog" aria-modal="true"><header class="phone-modal-header"><div><div class="eyebrow">Control de existencias</div><h2 id="invModalTitle">Agregar producto</h2></div><button class="phone-close" id="invClose" type="button">×</button></header>
+<div class="phone-modal-backdrop" id="invModal" aria-hidden="true"><section class="phone-modal" role="dialog" aria-modal="true"><header class="phone-modal-header"><div><div class="eyebrow">Catálogo</div><h2 id="invModalTitle">Agregar producto</h2></div><button class="phone-close" id="invClose" type="button">×</button></header>
 <form id="invForm"><input type="hidden" id="invId"><div class="phone-form-grid">
 <label>Nombre del producto *<input id="invName" required maxlength="90" placeholder="Ej. Cargador tipo C"></label>
 <label>Código / SKU<input id="invCode" maxlength="40" placeholder="Ej. CG-001"></label>
 <label>Categoría *<select id="invCat" required><option value="">Seleccionar</option><option>Estuches</option><option>Cargadores</option><option>Cables</option><option>Audífonos</option><option>Protectores</option><option>Power banks</option><option>Bocinas</option><option>Cargadores inalámbricos</option><option>Pilas</option><option>Repuestos</option><option>Otros</option></select></label>
 <label>Marca<input id="invBrand" maxlength="60" placeholder="Ej. Samsung"></label>
-<label>Cantidad disponible *<input id="invQty" type="number" min="0" step="1" required></label>
-<label>Stock mínimo<input id="invMin" type="number" min="0" step="1" value="3"></label>
-<label>Precio de compra (₡) *<input id="invCost" type="number" min="0" step="0.01" required></label>
-<label>Precio de venta (₡) *<input id="invPrice" type="number" min="0" step="0.01" required></label><label class="full-field">Fotografía del producto<input id="invPhoto" type="file" accept="image/*"><small class="field-help">Subí una imagen clara del producto. Se mostrará también en el catálogo público.</small><img id="invPhotoPreview" class="product-photo-preview" alt="Vista previa de la fotografía del producto" hidden></label>
+<label class="full-field">Precio en la página (₡)<input id="invPrice" type="number" min="0" step="100" inputmode="numeric" placeholder="Ej. 8500"></label><label class="full-field">Fotografía del producto<input id="invPhoto" type="file" accept="image/*"><img id="invPhotoPreview" class="product-photo-preview" alt="Vista previa de la fotografía del producto" hidden></label>
 </div><div class="phone-form-actions"><button class="phone-secondary-btn" id="invCancel" type="button">Cancelar</button><button class="admin-primary-btn" type="submit">Guardar producto</button></div></form></section></div>
   </main>
 </div>

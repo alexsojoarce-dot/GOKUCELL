@@ -1,5 +1,3 @@
-/* base/avisos.css — Avisos (toast), visor de fotos y barra de progreso de lectura. */
-
 .gc-toast-root{position:fixed;left:50%;bottom:24px;z-index:1000;transform:translateX(-50%);display:grid;gap:8px;width:min(440px,calc(100% - 32px));pointer-events:none}
 .gc-toast{
   pointer-events:auto;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:var(--r-card-sm);
@@ -22,7 +20,8 @@
 body.gc-lightbox-active{overflow:hidden}
 .gc-scroll-progress{position:fixed;left:0;top:0;z-index:1200;width:100%;height:2px;pointer-events:none}
 .gc-scroll-progress span{display:block;height:100%;background:var(--blue);transform:scaleX(0);transform-origin:left}
-/* Ajustes finos de la app en el teléfono */
+
 @media (max-width:900px){
   .admin-body .gc-toast-root{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+.gc-lightbox-image{min-height:min(420px,62vh)}

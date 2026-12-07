@@ -28,6 +28,7 @@
     </nav>
     <div class="admin-label">Sistema</div>
     <nav class="admin-menu">
+      <a href="usuarios.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#usuario"/></svg></span>Usuarios</a>
       <a href="../index.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#abrir-sitio"/></svg></span>Ver sitio público</a>
       <a href="#" data-gc-logout><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#cerrar-sesion"/></svg></span>Cerrar sesión</a>
     </nav>
@@ -81,12 +82,13 @@
         <label>Nombre del cliente *<input id="customerName" required maxlength="90" placeholder="Ej. Carlos Rodríguez"></label>
         <label>Teléfono de contacto *<input id="customerPhone" required type="tel" maxlength="25" placeholder="Ej. 8888-8888"></label>
         <label>Marca *<select id="phoneBrand" required><option value="">Seleccionar marca</option><option>Apple</option><option>Samsung</option><option>Motorola</option><option>Xiaomi</option><option>Huawei</option><option>Honor</option><option>OPPO</option><option>Realme</option><option>Otra</option></select></label>
-        <label>Modelo *<input id="phoneModel" required maxlength="70" placeholder="Ej. iPhone 13 Pro"></label>
+        <label>Modelo *<select id="phoneModelSelect" required disabled><option value="">Elegí primero la marca</option></select><input id="phoneModel" maxlength="100" placeholder="Escribí el modelo" hidden></label>
+        <div class="full-field model-image-box" id="modelBox" hidden><img id="modelImage" alt="Imagen del modelo" data-ampliar hidden><span class="model-image-empty" id="modelEmpty">Sin imagen</span><div class="model-image-info"><small>Modelo</small><strong id="modelName"></strong><button class="phone-secondary-btn" id="modelImageBtn" type="button">Agregar imagen del modelo</button><input id="modelImageInput" type="file" accept="image/*" hidden></div></div>
+        <label class="full-field">Reparación<select id="phoneRepair"></select><input id="phoneRepairOther" maxlength="100" placeholder="¿Qué reparación se le va a hacer?" hidden></label>
         <label>Fecha de ingreso *<input id="receivedDate" type="date" required></label>
         <label>Estado del equipo<select id="phoneStatus"><option>Recibido</option><option>En revisión</option><option>En reparación</option><option>Listo para entregar</option><option>Entregado</option></select></label>
-        <label class="full-field">Problema reportado *<textarea id="phoneProblem" required rows="3" maxlength="500" placeholder="Describí la falla que indica el cliente..."></textarea></label>
-        <label class="full-field">Diagnóstico / notas<textarea id="phoneDiagnosis" rows="3" maxlength="500" placeholder="Anotá observaciones o diagnóstico técnico (opcional)..."></textarea></label>
-        <label class="full-field">Fotografía del equipo <input id="phonePhoto" type="file" accept="image/*"><small class="field-help">Opcional. La imagen se utiliza como referencia visual en este prototipo.</small><img id="photoPreview" class="phone-photo-preview" alt="Vista previa de la fotografía del equipo" hidden></label>
+        <label class="full-field">Diagnóstico / notas<textarea id="phoneDiagnosis" rows="3" maxlength="500" placeholder="Falla, observaciones o diagnóstico (opcional)..."></textarea></label>
+        <div class="full-field model-image-box photo-box"><img id="photoPreview" alt="Foto del teléfono del cliente" data-ampliar hidden><span class="model-image-empty" id="photoEmpty">Sin foto</span><div class="model-image-info"><strong>Foto del teléfono del cliente</strong><div class="photo-box-actions"><button class="phone-secondary-btn" id="photoBtn" type="button">Agregar foto</button><button class="photo-remove" id="photoRemove" type="button" hidden>Quitar</button></div><input id="phonePhoto" type="file" accept="image/*" hidden></div></div>
       </div>
       <div class="phone-form-actions"><button class="phone-secondary-btn" id="cancelModalBtn" type="button">Cancelar</button><button class="admin-primary-btn" type="submit">Guardar registro</button></div>
     </form>

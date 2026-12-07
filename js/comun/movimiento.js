@@ -2,7 +2,6 @@
   const reduceMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Reading progress line: one paint per animation frame while scrolling.
   const progress = document.createElement("div");
   progress.className = "gc-scroll-progress";
   progress.setAttribute("aria-hidden", "true");
@@ -58,7 +57,6 @@
 
     elements.forEach(element => observer.observe(element));
 
-    // Product cards can be re-created after search/filter input.
     const catalogGrids = document.querySelectorAll(".catalog-grid");
     const catalogCardsObserver = new MutationObserver(mutations => {
       mutations.forEach(mutation => mutation.addedNodes.forEach(node => {
@@ -74,7 +72,6 @@
     });
     catalogGrids.forEach(grid => catalogCardsObserver.observe(grid, { childList: true }));
 
-    // Table rows are created dynamically by the local data modules.
     const rowObserver = new MutationObserver(mutations => {
       mutations.forEach(mutation => mutation.addedNodes.forEach(node => {
         if (node.nodeType !== 1 || node.tagName !== "TR" || node.classList.contains("empty-row")) return;

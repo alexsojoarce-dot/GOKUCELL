@@ -1,5 +1,4 @@
 <?php
-/* Resumen para el dashboard y los reportes. Solo administradores. */
 
 require_once __DIR__ . "/helpers.php";
 requerir_sesion();
@@ -12,10 +11,8 @@ foreach ($conexion->query("SELECT estado, COUNT(*) total FROM telefonos GROUP BY
 }
 
 $inv = $conexion->query("SELECT COUNT(*) total,
-        COALESCE(SUM(existencias), 0) unidades,
-        COALESCE(SUM(existencias * costo), 0) valor,
-        SUM(existencias IS NOT NULL AND existencias <= minimo) bajo,
-        SUM(existencias > 0) disponibles
+        COALESCE(SUM(precio IS NOT NULL), 0) con_precio,
+        COUNT(DISTINCT categoria) categorias
     FROM productos")->fetch();
 
 $gar = $conexion->query("SELECT COUNT(*) total,
@@ -24,8 +21,10 @@ $gar = $conexion->query("SELECT COUNT(*) total,
         COALESCE(SUM(fecha_vencimiento < CURDATE()), 0) vencidas
     FROM garantias")->fetch();
 
-$recientes = $conexion->query("SELECT marca, modelo, cliente, estado, fecha_recepcion, foto
-    FROM telefonos ORDER BY fecha_recepcion DESC, id DESC LIMIT 5")->fetchAll();
+$recientes = $conexion->query("SELECT t.marca, t.modelo, t.cliente, t.estado, t.fecha_recepcion,
+        COALESCE(t.foto, m.imagen) foto
+    FROM telefonos t LEFT JOIN modelos m ON m.marca = t.marca AND m.modelo = t.modelo
+    ORDER BY t.fecha_recepcion DESC, t.id DESC LIMIT 5")->fetchAll();
 
 exito([
     "telefonos" => [
@@ -38,10 +37,9 @@ exito([
     ],
     "productos" => [
         "total"       => (int)$inv["total"],
-        "unidades"    => (int)$inv["unidades"],
-        "valor"       => (float)$inv["valor"],
-        "stockBajo"   => (int)$inv["bajo"],
-        "disponibles" => (int)$inv["disponibles"],
+        "conPrecio"   => (int)$inv["con_precio"],
+        "sinPrecio"   => (int)$inv["total"] - (int)$inv["con_precio"],
+        "categorias"  => (int)$inv["categorias"],
     ],
     "garantias" => [
         "total"     => (int)$gar["total"],

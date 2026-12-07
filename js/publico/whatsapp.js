@@ -1,6 +1,5 @@
 (() => {
-  // WhatsApp se utiliza únicamente en enlaces de contacto y consultas específicas.
-  // No se agrega botón flotante ni se modifican los enlaces de navegación.
+
   const number = "50688716632";
   const base = `https://wa.me/${number}`;
   document.querySelectorAll("[data-whatsapp-message]").forEach(link => {

@@ -1,5 +1,3 @@
-/* publico/cabecera.css — Barra superior de la página pública: logo, menú y candado de acceso. */
-
 .site-header{
   position:sticky;top:0;z-index:100;height:52px;
   background:var(--glass-dark);
@@ -36,15 +34,15 @@
   .main-nav a{font-size:21px;font-weight:600;letter-spacing:.011em;padding:12px 0;opacity:.9;border-radius:0;color:var(--silk)}
   .main-nav a[href*="admin/"]{margin:10px 0 0;border:0;padding:12px 0;color:var(--link);font-size:17px;font-weight:400}
 }
-/* Logo 悟 en el sitio público (cabecera y pie) */
+
 .brand{gap:10px}
 .brand-logo{width:34px;height:34px;flex:none;display:block}
-/* Computadora: solo el ícono, tenue; se aclara al pasar el mouse. El texto queda para lectores de pantalla. */
+
 .main-nav a.nav-acceso{margin-left:6px;border:0;padding:0;width:32px;height:32px;display:inline-grid;place-items:center;border-radius:50%;opacity:.55;color:var(--platinum)}
 .main-nav a.nav-acceso:hover,.main-nav a.nav-acceso:focus-visible{opacity:1;color:var(--white);background:rgba(255,255,255,.1)}
 .main-nav a.nav-acceso svg{width:17px;height:17px}
 .main-nav a.nav-acceso span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* Teléfono (menú desplegable): ícono y texto pequeño gris, al final del menú */
+
 @media (max-width:900px){
   .main-nav a.nav-acceso{width:auto;height:auto;display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:12px 0;border-radius:0;
     font-size:14px;font-weight:400;color:var(--ash);opacity:.8;background:none}

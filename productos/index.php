@@ -1,7 +1,4 @@
 <?php
-/* Inventario y catálogo.
- * GET ?publico=1  → catálogo público (sin precios ni costos, sin sesión)
- * GET / POST / PUT ?id= / DELETE ?id= → administración (requiere sesión) */
 
 require_once __DIR__ . "/../backend/helpers.php";
 
@@ -13,29 +10,26 @@ function mapear(array $f): array
         "code"     => $f["codigo"] ?? "",
         "category" => $f["categoria"],
         "brand"    => $f["marca"] ?? "",
-        "qty"      => $f["existencias"] !== null ? (int)$f["existencias"] : null,
-        "min"      => (int)$f["minimo"],
-        "cost"     => $f["costo"] !== null ? (float)$f["costo"] : null,
         "price"    => $f["precio"] !== null ? (float)$f["precio"] : null,
         "photo"    => $f["foto"] ?? "",
         "featured" => (bool)$f["destacado"],
     ];
 }
 
-function numero_o_null($v, bool $entero = false)
+function precio_o_null($v)
 {
     if ($v === null || $v === "") { return null; }
-    if (!is_numeric($v) || $v < 0) { fallo("Los números no pueden ser negativos."); }
-    return $entero ? (int)$v : round((float)$v, 2);
+    if (!is_numeric($v) || $v < 0) { fallo("El precio no puede ser negativo."); }
+    return round((float)$v, 2);
 }
 
-// Catálogo público: no requiere sesión.
 if (metodo() === "GET" && isset($_GET["publico"])) {
-    $filas = $conexion->query("SELECT id, nombre, codigo, categoria, marca, foto
-        FROM productos WHERE destacado = 1 OR existencias > 0 ORDER BY categoria, nombre")->fetchAll();
+    $filas = $conexion->query("SELECT id, nombre, codigo, categoria, marca, precio, foto
+        FROM productos ORDER BY categoria, nombre")->fetchAll();
     exito(array_map(fn($f) => [
         "id" => (int)$f["id"], "name" => $f["nombre"], "code" => $f["codigo"] ?? "",
-        "category" => $f["categoria"], "brand" => $f["marca"] ?? "", "photo" => $f["foto"] ?? ""
+        "category" => $f["categoria"], "brand" => $f["marca"] ?? "",
+        "price" => $f["precio"] !== null ? (float)$f["precio"] : null, "photo" => $f["foto"] ?? ""
     ], $filas));
 }
 
@@ -56,10 +50,7 @@ function validar(array $d): array
         "codigo"      => texto($d["code"] ?? "", 30) ?: null,
         "categoria"   => texto($d["category"] ?? "", 60),
         "marca"       => texto($d["brand"] ?? "", 60) ?: null,
-        "existencias" => numero_o_null($d["qty"] ?? null, true),
-        "minimo"      => numero_o_null($d["min"] ?? 3, true) ?? 3,
-        "costo"       => numero_o_null($d["cost"] ?? null),
-        "precio"      => numero_o_null($d["price"] ?? null),
+        "precio"      => precio_o_null($d["price"] ?? null),
         "destacado"   => !empty($d["featured"]) ? 1 : 0,
     ];
     if ($v["nombre"] === "") { fallo("El nombre del producto es obligatorio."); }
@@ -88,10 +79,9 @@ switch (metodo()) {
         $v = validar($d);
         $foto = guardar_foto($d["photo"] ?? null, "prod");
         guardar($conexion, "INSERT INTO productos
-            (codigo, nombre, categoria, marca, existencias, minimo, costo, precio, foto, destacado)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            [$v["codigo"], $v["nombre"], $v["categoria"], $v["marca"], $v["existencias"],
-             $v["minimo"], $v["costo"], $v["precio"], $foto, $v["destacado"]]);
+            (codigo, nombre, categoria, marca, precio, foto, destacado)
+            VALUES (?, ?, ?, ?, ?, ?, ?)",
+            [$v["codigo"], $v["nombre"], $v["categoria"], $v["marca"], $v["precio"], $foto, $v["destacado"]]);
         exito(mapear(obtener($conexion, (int)$conexion->lastInsertId())), "Producto agregado.", 201);
 
     case "PUT":
@@ -101,10 +91,10 @@ switch (metodo()) {
         $v = validar($d);
         $foto = $actual["foto"];
         $nueva = guardar_foto($d["photo"] ?? null, "prod");
-        guardar($conexion, "UPDATE productos SET codigo=?, nombre=?, categoria=?, marca=?, existencias=?,
-            minimo=?, costo=?, precio=?, foto=?, destacado=? WHERE id=?",
-            [$v["codigo"], $v["nombre"], $v["categoria"], $v["marca"], $v["existencias"],
-             $v["minimo"], $v["costo"], $v["precio"], $nueva ?: $foto, $v["destacado"], $id]);
+        guardar($conexion, "UPDATE productos SET codigo=?, nombre=?, categoria=?, marca=?,
+            precio=?, foto=?, destacado=? WHERE id=?",
+            [$v["codigo"], $v["nombre"], $v["categoria"], $v["marca"], $v["precio"],
+             $nueva ?: $foto, $v["destacado"], $id]);
         if ($nueva) { borrar_foto($foto); }
         exito(mapear(obtener($conexion, $id)), "Producto actualizado.");
 

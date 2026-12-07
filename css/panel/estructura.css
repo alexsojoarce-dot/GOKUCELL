@@ -1,8 +1,6 @@
-/* panel/estructura.css — Estructura del panel: barra lateral, barra superior, encabezados, tarjetas de resumen, menú inferior del teléfono. */
-
 .admin-body{background:var(--silk);color:var(--charcoal);font-size:15px;letter-spacing:-.01em}
 .admin-shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
-/* Barra lateral negra */
+
 .admin-sidebar{
   position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--black);color:var(--silk);
   padding:22px 14px 18px;display:flex;flex-direction:column;
@@ -33,7 +31,7 @@
 .sidebar-bottom div{display:flex;flex-direction:column;min-width:0}
 .sidebar-bottom strong{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sidebar-bottom small{font-size:11px;color:var(--ash)}
-/* Área principal */
+
 .admin-main{min-width:0;padding:0 clamp(18px,3vw,40px) 40px}
 .admin-top{
   position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;height:60px;margin:0 calc(clamp(18px,3vw,40px)*-1);
@@ -52,12 +50,12 @@
 .admin-user>span:last-child{display:flex;flex-direction:column;line-height:1.25}
 .admin-user strong{font-size:13px;font-weight:600}
 .admin-user small{font-size:11px;color:var(--ash)}
-/* Encabezado de cada módulo */
+
 .admin-welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:40px 0 28px}
 .admin-welcome .eyebrow{font-size:13px;margin-bottom:8px;color:#6e6e73}
 .admin-welcome h1{font-size:clamp(32px,4vw,40px);line-height:1.1;letter-spacing:-.003em}
 .admin-welcome p{color:#6e6e73;margin-top:8px;max-width:560px}
-/* Botones del panel */
+
 .admin-primary-btn,.phone-secondary-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 20px;border:0;
   border-radius:var(--r-pill);font-size:14px;font-weight:400;white-space:nowrap;transition:background .2s,transform .2s,opacity .2s
@@ -66,7 +64,7 @@
 .admin-primary-btn:hover{background:var(--blue-hover)}
 .admin-primary-btn:active,.phone-secondary-btn:active{transform:scale(.98)}
 .admin-primary-btn:disabled{opacity:.55;cursor:progress}
-/* Tarjetas de indicadores */
+
 .admin-stat-grid,.phone-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
 .admin-stat-card,.phone-stat{background:var(--white);border-radius:var(--r-card-sm);padding:22px}
 .stat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#6e6e73}
@@ -77,11 +75,11 @@
   background:var(--silk);color:var(--charcoal);font-size:16px;font-weight:600
 }
 .stat-icon svg,.phone-stat-icon svg,.quick-icon svg{width:19px;height:19px}
-/* Los "colores" de los iconos se reducen a acentos mínimos */
+
 .stat-icon.green,.phone-stat-icon.green{background:var(--st-green-bg);color:var(--st-green)}
 .stat-icon.orange,.phone-stat-icon.orange{background:var(--st-amber-bg);color:var(--st-amber)}
 .stat-icon.blue,.phone-stat-icon.blue,.quick-icon.blue{background:var(--st-blue-bg);color:var(--st-blue)}
-/* Paneles */
+
 .admin-panel{background:var(--white);border-radius:var(--r-card);padding:clamp(20px,2.4vw,28px);margin-bottom:20px}
 .admin-dashboard-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:20px;align-items:start}
 .admin-dashboard-grid .admin-panel{margin-bottom:0}
@@ -90,13 +88,13 @@
 .admin-panel-heading p,.phone-toolbar p{font-size:13px;color:#6e6e73;margin-top:4px}
 .admin-panel-heading>a{font-size:14px;color:var(--link-light);white-space:nowrap}
 .admin-panel-heading>a:hover{text-decoration:underline}
-/* Select con flecha propia */
+
 .admin-body select,.catalog-controls select{
   -webkit-appearance:none;appearance:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 14px center;background-size:14px
 }
-/* Accesos rápidos */
+
 .quick-link{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r-card-sm);transition:background .2s}
 .quick-link+.quick-link{margin-top:4px}
 .quick-link:hover{background:var(--silk)}
@@ -140,10 +138,10 @@
   .admin-welcome{padding:28px 0 20px}
   .admin-welcome>.admin-primary-btn,.admin-welcome>.phone-secondary-btn{width:100%}
 }
-/* Tamaños de íconos SVG dentro de controles */
+
 .admin-primary-btn svg,.phone-secondary-btn svg{width:16px;height:16px;flex:none}
 .admin-mobile-toggle svg{width:20px;height:20px}
-/* Barra de pestañas inferior (solo teléfono y tablet) */
+
 .admin-tabbar{display:none}
 @media (max-width:900px){
   .admin-tabbar{
@@ -168,15 +166,13 @@
   .admin-welcome{padding:22px 0 16px}
   .admin-welcome h1{font-size:32px}
   .admin-welcome p{font-size:14px}
-  /* Botón principal flotante (Registrar teléfono / Agregar producto / Agregar administrador) */
-  
+
   .admin-welcome>#newPhoneBtn,.admin-welcome>#invAdd{
     position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:150;width:auto;
     min-height:54px;padding:0 22px 0 18px;font-size:16px;font-weight:500;box-shadow:0 0 0 5px var(--silk)
   }
   .admin-welcome>#newPhoneBtn svg,.admin-welcome>#invAdd svg{width:20px;height:20px}
-  /* Garantías */
-  
+
   #warTable td:nth-child(2){grid-column:1/-1;order:-1}
   #warTable td:nth-child(1){order:0}
   #warTable td:nth-child(6){order:1;text-align:right}
@@ -190,16 +186,14 @@
   #warTable td small{display:block}
 }
 @media (max-width:700px){
-  /* Resumen: 2 x 2 más bajo */
-  
+
   .admin-stat-card{padding:14px 16px}
   .admin-stat-card .stat-icon{width:32px;height:32px}
   .admin-stat-card>strong{font-size:28px;margin:8px 0 0}
   .admin-stat-card small{display:none}
-  /* Espacio para que el botón flotante no tape el último elemento */
-  
+
   .admin-main:has(#newPhoneBtn),.admin-main:has(#invAdd),.admin-main:has(#userAdd){padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 }
-/* Menú lateral del panel: el logo reemplaza la "G" */
+
 .admin-brand::before{content:"";background:url("../../img/marca/logo-goku-blanco.png") center/contain no-repeat;border-radius:0}
 .admin-welcome h1{margin-bottom:0}

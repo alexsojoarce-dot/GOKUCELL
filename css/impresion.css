@@ -1,5 +1,3 @@
-/* impresion.css — Impresión (reportes): se imprime en blanco, sin menús. */
-
 @media print{
   .admin-sidebar,
 .admin-top,

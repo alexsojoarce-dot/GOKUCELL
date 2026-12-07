@@ -31,7 +31,8 @@
         <div class="catalog-card-info">
           <small>${esc(p.brand || "GOKUCELL")}</small>
           <h3>${esc(p.name)}</h3>
-          <a href="https://wa.me/50688716632?text=${encodeURIComponent(`Hola GOKUCELL, me interesa ${p.name}. ¿Me confirman su disponibilidad?`)}" target="_blank" rel="noopener noreferrer" class="catalog-ask">Consultar disponibilidad ↗</a>
+          ${p.price !== null && p.price !== undefined ? `<strong class="catalog-price">₡${Number(p.price).toLocaleString("es-CR", { maximumFractionDigits: 0 })}</strong>` : ""}
+          <a href="https://wa.me/50688716632?text=${encodeURIComponent(`Hola GOKUCELL, me interesa ${p.name}. ¿Me confirman si lo tienen disponible?`)}" target="_blank" rel="noopener noreferrer" class="catalog-ask">Consultar disponibilidad ↗</a>
         </div>
       </article>`).join("");
 

@@ -6,7 +6,6 @@ if (metodo() !== "POST") {
     fallo("Método no permitido.", 405);
 }
 
-// Máximo 5 intentos fallidos cada 5 minutos por sesión.
 $ahora = time();
 $_SESSION["intentos_login"] = array_values(array_filter(
     $_SESSION["intentos_login"] ?? [], fn($t) => $t > $ahora - 300

@@ -1,5 +1,3 @@
-/* publico/secciones.css — Secciones de la página principal: servicios, consulta de reparación, contacto. */
-
 .section{padding:var(--section) 0}
 .section-light{background:var(--silk);color:var(--charcoal)}
 .section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px}
@@ -7,7 +5,7 @@
 .section-heading h2 span{color:var(--ash)}
 .section-heading p{max-width:360px;color:var(--ash);font-size:17px}
 .section-light .section-heading p{color:#6e6e73}
-/* Tarjetas de servicios — "Lo principal." */
+
 .service-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .service-card{
   display:flex;flex-direction:column;min-height:360px;padding:32px;border-radius:var(--r-card);
@@ -22,7 +20,7 @@
 .service-card p{color:var(--ash)}
 .service-card .card-link{margin-top:22px}
 .service-card-feature{background:var(--charcoal)}
-/* Consulta de reparación (banda clara) */
+
 .repair-lookup-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,88px);align-items:center}
 .repair-lookup-copy h2{font-size:clamp(34px,4.6vw,56px);line-height:1.07;letter-spacing:-.005em;color:var(--charcoal)}
 .repair-lookup-copy h2 span{color:#6e6e73}
@@ -55,7 +53,7 @@
 .lookup-result-meta strong{font-weight:600}
 .lookup-result-meta br{display:none}
 .lookup-result-meta div{display:flex;flex-direction:column;gap:2px}
-/* Sobre GOKUCELL */
+
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
 .about-image-wrap{position:relative}
 .about-image-wrap img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-card)}
@@ -69,7 +67,7 @@
 .about-copy h2 span{color:var(--ash)}
 .about-copy p{margin-top:20px;color:var(--ash);font-size:19px;line-height:1.42}
 .about-copy .text-link{margin-top:26px}
-/* Productos destacados */
+
 .showcase-card{
   display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:clamp(24px,5vw,64px);
   background:var(--charcoal);border-radius:var(--r-card);padding:clamp(28px,5vw,64px);overflow:hidden;
@@ -78,7 +76,7 @@
 .showcase-copy h2 span{color:var(--ash)}
 .showcase-copy p{margin:18px 0 28px;color:var(--ash)}
 .showcase-image-wrap img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r-card-sm)}
-/* Banda de contacto (clara) */
+
 .contact-band{padding:var(--section) 0;background:var(--silk);color:var(--charcoal);text-align:center}
 .contact-band-inner{display:flex;flex-direction:column;align-items:center}
 .contact-band h2{font-size:clamp(34px,5vw,64px);line-height:1.06;letter-spacing:-.009em}

@@ -1,5 +1,3 @@
-/* panel/login.css — Inicio de sesión del panel (admin/login.html). */
-
 .gc-login-body{background:var(--black);min-height:100vh}
 .gc-login-layout{position:relative;display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
 .gc-login-aside{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:40px;overflow:hidden;isolation:isolate}
@@ -66,11 +64,11 @@
   .gc-login-main{position:static;padding:48px 22px 88px}
   .gc-login-back{top:30px;right:30px;color:var(--white);z-index:2;padding:6px 14px;border-radius:9999px;background:rgba(66,66,69,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 }
-/* Logo en la portada del login (sobre la foto) */
+
 .gc-login-brand{flex-direction:row!important;align-items:center;gap:12px}
 .gc-login-brand>span,.gc-login-brand>strong{display:block}
 .gc-brand-logo{width:40px;height:40px;flex:none}
-/* Ícono de inicio de sesión (blanco sobre el fondo negro) */
+
 .gc-login-symbol{width:112px;height:112px;margin:0 auto 22px;background:none;border-radius:0;color:var(--white)}
 .gc-login-icon{width:100%;height:100%;display:block}
 @media (max-width:960px){
@@ -79,6 +77,6 @@
 .gc-login-brand-text{display:flex!important;flex-direction:column;line-height:1}
 .gc-login-brand-text strong{font-size:17px;font-weight:600;letter-spacing:.02em;color:var(--white)}
 .gc-login-brand-text span{font-size:9px;letter-spacing:.14em;color:rgba(255,255,255,.7);margin-top:4px}
-/* Sin textos explicativos: no dejar espacios vacíos */
+
 .phone-empty small:empty,.empty-row small:empty,.gc-login-error:empty{display:none}
 .gc-login-card h2{margin-bottom:30px}

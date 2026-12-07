@@ -1,5 +1,4 @@
 <?php
-/* Garantías. Solo administradores. GET (lista) · PUT ?id= (editar) */
 
 require_once __DIR__ . "/../backend/helpers.php";
 requerir_sesion();

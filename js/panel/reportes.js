@@ -33,9 +33,9 @@
     });
 
     $("stockReport").innerHTML = `
-      <div><span>Unidades disponibles</span><strong>${d.productos.unidades}</strong></div>
-      <div><span>Productos con stock bajo</span><strong>${d.productos.stockBajo}</strong></div>
-      <div><span>Valor de compra estimado</span><strong>₡${d.productos.valor.toLocaleString("es-CR",{maximumFractionDigits:2})}</strong></div>`;
+      <div><span>Productos registrados</span><strong>${d.productos.total}</strong></div>
+      <div><span>Con precio en la página</span><strong>${d.productos.conPrecio}</strong></div>
+      <div><span>Sin precio</span><strong>${d.productos.sinPrecio}</strong></div>`;
 
     $("warrantyReport").innerHTML = `
       <div><span>Garantías registradas</span><strong>${d.garantias.total}</strong></div>

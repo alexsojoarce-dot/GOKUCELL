@@ -1,10 +1,5 @@
 <?php
-/*
- * Funciones compartidas por todos los endpoints del panel.
- * Uso:  require_once __DIR__ . "/../backend/helpers.php";
- */
 
-// Nunca mostrar errores de PHP en pantalla: rompen el JSON.
 ini_set("display_errors", "0");
 error_reporting(E_ALL);
 
@@ -17,7 +12,6 @@ header("Cache-Control: no-store");
 
 require_once __DIR__ . "/basedatos.php";
 
-// Cualquier error inesperado se responde como JSON limpio.
 set_exception_handler(function ($e) {
     error_log("GOKUCELL: " . $e->getMessage());
     responder(["success" => false, "message" => "Error interno del servidor."], 500);
@@ -88,7 +82,6 @@ function sumar_meses(string $fecha, int $meses): string
     return sprintf("%04d-%02d-%02d", $anio, $mes + 1, min($d, $ultimo));
 }
 
-// Código público del tipo GOK-XXXXXX (10 caracteres, único).
 function generar_codigo(PDO $conexion): string
 {
     $alfabeto = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -104,10 +97,6 @@ function generar_codigo(PDO $conexion): string
     return $codigo;
 }
 
-/*
- * Guarda una imagen recibida como data URL (data:image/jpeg;base64,...) en
- * img/subidas/ y devuelve la ruta relativa para guardar en la base de datos.
- */
 function guardar_foto(?string $dataUrl, string $prefijo): ?string
 {
     if (!$dataUrl || strpos($dataUrl, "data:image/") !== 0) {
@@ -136,7 +125,6 @@ function guardar_foto(?string $dataUrl, string $prefijo): ?string
     return "img/subidas/" . $nombre;
 }
 
-// Solo borra archivos subidos por el panel, nunca las imágenes del sitio.
 function borrar_foto(?string $ruta): void
 {
     if ($ruta && preg_match('#^img/subidas/[A-Za-z0-9_.-]+$#', $ruta)) {

@@ -2,10 +2,8 @@
 
     const isLogin = /\/admin\/login\.html$/.test(location.pathname);
 
-    const isAdminPage = /\/admin\/(index|telefonos|inventario|garantias|reportes)\.html$/.test(location.pathname);
+    const isAdminPage = /\/admin\/(index|telefonos|inventario|garantias|reportes|usuarios)\.html$/.test(location.pathname);
 
-    // En el panel se salta la animación entre páginas: cambiar de pantalla es inmediato
-    // y el navegador no avisa errores si la animación se interrumpe.
     const saltarAnimacion = e => {
         const vt = e.viewTransition;
         if (!vt) return;
@@ -32,7 +30,6 @@
         }
     };
 
-    // Proteger las páginas administrativas
     if (isAdminPage) {
 
         verificarSesion().then(autenticado => {
@@ -45,7 +42,6 @@
 
     }
 
-    // Si ya inició sesión, no mostrar el login
     if (isLogin) {
 
         verificarSesion().then(autenticado => {
@@ -62,7 +58,6 @@
         const error = document.getElementById("loginError");
         const toggle = document.getElementById("togglePassword");
 
-        // Mostrar u ocultar contraseña
         toggle?.addEventListener("click", () => {
 
             const visible = pass.type === "password";
@@ -76,7 +71,6 @@
 
         });
 
-        // Procesar inicio de sesión
         form?.addEventListener("submit", async event => {
 
             event.preventDefault();
@@ -129,7 +123,6 @@
 
     }
 
-    // Cerrar sesión
     document.addEventListener("click", async event => {
 
         const logout = event.target.closest("[data-gc-logout]");

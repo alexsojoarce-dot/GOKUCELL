@@ -1,5 +1,3 @@
-/* panel/reportes.css — Pantalla Reportes: ingresos, gráfico y detalle. */
-
 .report-content{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
 .report-block{background:var(--silk);border-radius:var(--r-card-sm);padding:22px}
 .report-block h3{font-size:17px;margin-bottom:18px}

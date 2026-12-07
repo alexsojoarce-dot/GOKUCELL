@@ -1,13 +1,12 @@
 <?php
-/* Teléfonos en reparación. Solo administradores.
- * GET (lista) · POST (crear) · PUT ?id= (editar) · DELETE ?id= (eliminar) */
 
 require_once __DIR__ . "/../backend/helpers.php";
 requerir_sesion();
 
-const SQL_TELEFONO = "SELECT t.*, g.id AS garantia_id, g.fecha_vencimiento AS garantia_fin
+const SQL_TELEFONO = "SELECT t.*, g.id AS garantia_id, g.fecha_vencimiento AS garantia_fin, m.imagen AS modelo_imagen
                       FROM telefonos t
-                      LEFT JOIN garantias g ON g.telefono_id = t.id";
+                      LEFT JOIN garantias g ON g.telefono_id = t.id
+                      LEFT JOIN modelos m ON m.marca = t.marca AND m.modelo = t.modelo";
 
 function mapear(array $f): array
 {
@@ -20,9 +19,10 @@ function mapear(array $f): array
         "model"       => $f["modelo"],
         "received"    => $f["fecha_recepcion"],
         "status"      => $f["estado"],
-        "problem"     => $f["problema"],
+        "repair"      => $f["reparacion"] ?? "",
         "diagnosis"   => $f["diagnostico"] ?? "",
         "photo"       => $f["foto"] ?? "",
+        "modelImage"  => $f["modelo_imagen"] ?? "",
         "deliveredOn" => $f["fecha_entrega"] ?? "",
         "warrantyId"  => $f["garantia_id"] ? (int)$f["garantia_id"] : null,
         "warrantyEnd" => $f["garantia_fin"] ?? null,
@@ -43,13 +43,13 @@ function validar(array $d): array
         "cliente"         => texto($d["customer"] ?? "", 100),
         "contacto"        => texto($d["contact"] ?? "", 60),
         "marca"           => texto($d["brand"] ?? "", 50),
-        "modelo"          => texto($d["model"] ?? "", 50),
+        "modelo"          => texto($d["model"] ?? "", 100),
         "fecha_recepcion" => texto($d["received"] ?? "", 10),
         "estado"          => texto($d["status"] ?? "Recibido", 30),
-        "problema"        => texto($d["problem"] ?? "", 5000),
+        "reparacion"      => texto($d["repair"] ?? "", 100),
         "diagnostico"     => texto($d["diagnosis"] ?? "", 5000),
     ];
-    foreach (["cliente", "contacto", "marca", "modelo", "problema"] as $campo) {
+    foreach (["cliente", "contacto", "marca", "modelo"] as $campo) {
         if ($v[$campo] === "") { fallo("Completá todos los campos obligatorios."); }
     }
     if (!fecha_valida($v["fecha_recepcion"])) { fallo("La fecha de recepción no es válida."); }
@@ -57,7 +57,6 @@ function validar(array $d): array
     return $v;
 }
 
-// Al entregar un equipo se crea (una sola vez) su garantía inicial de 1 mes.
 function asegurar_garantia(PDO $c, int $id): void
 {
     $t = obtener($c, $id);
@@ -92,10 +91,10 @@ switch (metodo()) {
             try {
                 $conexion->prepare("INSERT INTO telefonos
                     (codigo_consulta, cliente, contacto, marca, modelo, fecha_recepcion,
-                     estado, problema, diagnostico, foto, fecha_entrega)
+                     estado, reparacion, diagnostico, foto, fecha_entrega)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
                   ->execute([generar_codigo($conexion), $v["cliente"], $v["contacto"], $v["marca"],
-                    $v["modelo"], $v["fecha_recepcion"], $v["estado"], $v["problema"],
+                    $v["modelo"], $v["fecha_recepcion"], $v["estado"], $v["reparacion"] ?: null,
                     $v["diagnostico"] ?: null, $foto, $entrega]);
                 break;
             } catch (PDOException $e) {
@@ -114,16 +113,16 @@ switch (metodo()) {
 
         $foto = $actual["foto"];
         $nueva = guardar_foto($d["photo"] ?? null, "tel");
-        if ($nueva) { borrar_foto($foto); $foto = $nueva; }
+        if ($nueva || !empty($d["removePhoto"])) { borrar_foto($foto); $foto = $nueva; }
 
         $entrega = $actual["fecha_entrega"];
         if ($v["estado"] === "Entregado" && !$entrega) { $entrega = date("Y-m-d"); }
 
         $conexion->prepare("UPDATE telefonos SET cliente=?, contacto=?, marca=?, modelo=?,
-            fecha_recepcion=?, estado=?, problema=?, diagnostico=?, foto=?, fecha_entrega=?
+            fecha_recepcion=?, estado=?, reparacion=?, diagnostico=?, foto=?, fecha_entrega=?
             WHERE id=?")
           ->execute([$v["cliente"], $v["contacto"], $v["marca"], $v["modelo"], $v["fecha_recepcion"],
-            $v["estado"], $v["problema"], $v["diagnostico"] ?: null, $foto, $entrega, $id]);
+            $v["estado"], $v["reparacion"] ?: null, $v["diagnostico"] ?: null, $foto, $entrega, $id]);
         asegurar_garantia($conexion, $id);
         exito(mapear(obtener($conexion, $id)), "Registro actualizado.");
 

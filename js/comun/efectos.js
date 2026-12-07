@@ -56,13 +56,12 @@
     requestAnimationFrame(tick);
   }
 
-  // Product image lightbox (only images already shown in the catalogue).
   const lightbox = document.createElement("div");
   lightbox.className = "gc-lightbox";
   lightbox.setAttribute("aria-hidden", "true");
   lightbox.innerHTML = `
     <div class="gc-lightbox-backdrop" data-lightbox-close></div>
-    <section class="gc-lightbox-panel" role="dialog" aria-modal="true" aria-label="Vista ampliada del producto">
+    <section class="gc-lightbox-panel" role="dialog" aria-modal="true" aria-label="Vista ampliada de la imagen">
       <button type="button" class="gc-lightbox-close" aria-label="Cerrar imagen">×</button>
       <img class="gc-lightbox-image" alt="">
       <p class="gc-lightbox-caption"></p>
@@ -74,10 +73,11 @@
     lightbox.setAttribute("aria-hidden", "true");
     document.body.classList.remove("gc-lightbox-active");
   };
+  const AMPLIABLE = ".catalog-image img, img[data-ampliar]";
   const openLightbox = image => {
     const target = lightbox.querySelector(".gc-lightbox-image");
     target.src = image.currentSrc || image.src;
-    target.alt = image.alt || "Producto GOKUCELL";
+    target.alt = image.alt || "GOKUCELL";
     lightbox.querySelector(".gc-lightbox-caption").textContent = image.alt || "";
     lightbox.classList.add("gc-lightbox-open");
     lightbox.setAttribute("aria-hidden", "false");
@@ -86,8 +86,8 @@
   };
 
   document.addEventListener("click", event => {
-    const image = event.target.closest(".catalog-image img");
-    if (image) {
+    const image = event.target.closest(AMPLIABLE);
+    if (image && !image.hidden) {
       openLightbox(image);
       return;
     }
@@ -97,8 +97,8 @@
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeLightbox();
-    const image = event.target.closest?.(".catalog-image img");
+    if (event.key === "Escape" && lightbox.classList.contains("gc-lightbox-open")) { closeLightbox(); event.stopImmediatePropagation(); return; }
+    const image = event.target.closest?.(AMPLIABLE);
     if (image && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
       openLightbox(image);
@@ -107,12 +107,12 @@
 
   const prepareCatalogImages = root => {
     const images = [];
-    if (root instanceof HTMLImageElement && root.matches(".catalog-image img")) images.push(root);
-    if (root.querySelectorAll) images.push(...root.querySelectorAll(".catalog-image img"));
+    if (root instanceof HTMLImageElement && root.matches(AMPLIABLE)) images.push(root);
+    if (root.querySelectorAll) images.push(...root.querySelectorAll(AMPLIABLE));
     images.forEach(image => {
       image.tabIndex = 0;
       image.setAttribute("role", "button");
-      image.setAttribute("aria-label", `Ampliar ${image.alt || "fotografía del producto"}`);
+      image.setAttribute("aria-label", `Ampliar ${image.alt || "imagen"}`);
     });
   };
   prepareCatalogImages(document);

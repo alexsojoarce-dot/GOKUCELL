@@ -1,16 +1,3 @@
-/* =========================================================================
-   GOKUCELL — Estilos (índice)
-
-   Este archivo solo carga las partes, en este orden. Cada parte tiene un tema:
-     base/     → colores, tipografía, botones, avisos y animaciones (todo el sitio)
-     publico/  → página pública (inicio, catálogo, ubicación, seguimiento)
-     panel/    → panel administrativo (una hoja por pantalla)
-   Las adaptaciones a teléfono (@media) están al final de cada parte.
-   El tema oscuro del panel está aparte: css/panel-oscuro.css (se genera solo).
-
-   Al publicar en Namecheap, herramientas/crear-produccion.php junta todas las
-   partes en un solo archivo (una sola descarga, más rápido).
-   ========================================================================= */
 @import url("base/variables.css");
 @import url("base/base.css");
 @import url("base/botones.css");
@@ -27,6 +14,7 @@
 @import url("panel/telefonos.css");
 @import url("panel/inventario.css");
 @import url("panel/reportes.css");
+@import url("panel/usuarios.css");
 @import url("base/avisos.css");
 @import url("base/movimiento.css");
 @import url("impresion.css");

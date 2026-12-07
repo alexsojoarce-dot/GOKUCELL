@@ -1,7 +1,5 @@
-/* base/variables.css — Colores, tipografía, radios y medidas (tokens). Cambiá un color acá y cambia en todo el sitio. */
-
 :root{
-  /* Paleta acromática */
+
   --black:#000000;
   --charcoal:#1d1d1f;
   --smoke:#333336;
@@ -14,33 +12,28 @@
   --hairline-light:rgba(0,0,0,.09);
   --field-border:#d2d2d7;
 
-  /* Color racionado */
-  --blue:#0071e3;          /* única acción principal */
+  --blue:#0071e3;
   --blue-hover:#0077ed;
-  --link:#2997ff;          /* enlaces sobre fondo oscuro */
-  --link-light:#0066cc;    /* enlaces sobre fondo claro */
-  --ember:#b64400;         /* acentos mínimos (avisos) */
+  --link:#2997ff;
+  --link-light:#0066cc;
+  --ember:#b64400;
   --spectrum:linear-gradient(108deg,#0090f7,#ba62fc 33%,#f2416b 66%,#f55600);
 
-  /* Estados (solo panel administrativo) */
   --st-green-bg:#e3f5e8; --st-green:#1b7a3d;
   --st-blue-bg:#e5f0fc;  --st-blue:#0066cc;
   --st-amber-bg:#fdf0e3; --st-amber:#b64400;
   --st-gray-bg:#ececf0;  --st-gray:#424245;
   --danger:#e30000;
 
-  /* Tipografía (Inter como sustituto de SF Pro) */
   --font:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
   --font-display:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
 
-  /* Radios */
   --r-card:28px;
   --r-card-sm:18px;
   --r-field:12px;
   --r-link:10px;
   --r-pill:9999px;
 
-  /* Layout */
   --max:1180px;
   --gutter:22px;
   --section:clamp(72px,10vw,120px);

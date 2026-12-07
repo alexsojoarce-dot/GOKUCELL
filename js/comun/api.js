@@ -1,6 +1,5 @@
-/* Comunicación con el servidor PHP (compartido por todas las pantallas). */
 window.GokuAPI = (() => {
-  // La carpeta raíz del sitio es la carpeta superior a /js/
+
   const raiz = new URL("../../", document.currentScript.src);
   const url = ruta => new URL(ruta, raiz).href;
 
@@ -29,11 +28,8 @@ window.GokuAPI = (() => {
     return datos.datos;
   }
 
-  // Ruta de imagen guardada en la base → URL usable en <img>
   const foto = ruta => !ruta ? "" : /^(https?:|data:)/.test(ruta) ? ruta : url(ruta);
 
-  // Lee una imagen (por ejemplo una foto tomada con el teléfono), la reduce
-  // y la devuelve como data URL JPEG liviana.
   function leerFoto(archivo, maximo = 1000) {
     return new Promise((resolver, rechazar) => {
       const direccion = URL.createObjectURL(archivo);

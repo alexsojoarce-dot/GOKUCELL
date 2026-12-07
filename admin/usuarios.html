@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex">
+  <title>Usuarios | GOKUCELL</title>
+  <link rel="icon" type="image/png" href="../img/app/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/panel-oscuro.css">
+  <script src="../js/panel/sesion.js"></script>
+</head>
+<body class="admin-body">
+<div class="admin-shell">
+  <aside class="admin-sidebar" aria-label="Menú administrativo">
+    <a class="brand admin-brand" href="index.html" aria-label="GOKUCELL, inicio del panel"><span><strong>GOKUCELL</strong><small>PANEL ADMINISTRATIVO</small></span></a>
+    <div class="admin-store"><i class="store-status"></i>Conectado a la base de datos</div>
+    <div class="admin-label">Menú principal</div>
+    <nav class="admin-menu">
+      <a href="index.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#resumen"/></svg></span>Resumen</a>
+      <a href="telefonos.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#telefono"/></svg></span>Teléfonos</a>
+      <a href="inventario.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#inventario"/></svg></span>Inventario</a>
+      <a href="garantias.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#garantia"/></svg></span>Garantías</a>
+      <a href="reportes.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#reportes"/></svg></span>Reportes</a>
+    </nav>
+    <div class="admin-label">Sistema</div>
+    <nav class="admin-menu">
+      <a class="active" aria-current="page" href="usuarios.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#usuario"/></svg></span>Usuarios</a>
+      <a href="../index.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#abrir-sitio"/></svg></span>Ver sitio público</a>
+      <a href="#" data-gc-logout><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#cerrar-sesion"/></svg></span>Cerrar sesión</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="sidebar-avatar">G</div><div><strong>Administrador</strong><small>Sesión activa</small></div></div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-top">
+      <button class="admin-mobile-toggle" type="button" data-nav-toggle aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#menu"/></svg></button>
+      <div class="admin-breadcrumb"><a href="index.html">GOKUCELL</a><b>/</b>Usuarios</div>
+      <div class="admin-user"><span class="user-avatar">G</span><span><strong>Administrador</strong><small>GOKUCELL</small></span></div>
+    </header>
+
+    <section class="admin-welcome">
+      <div><div class="eyebrow">Acceso al panel</div><h1>Usuarios</h1></div>
+      <button class="admin-primary-btn" id="userAdd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#agregar"/></svg> Registrar usuario</button>
+    </section>
+
+    <section class="admin-panel">
+      <div class="admin-panel-heading"><div><h2>Usuarios con acceso <span class="user-count" id="userTotal">0</span></h2></div></div>
+      <div class="user-list" id="userList"><p class="user-loading">Cargando…</p></div>
+    </section>
+
+    <div class="phone-modal-backdrop" id="userModal" aria-hidden="true">
+      <section class="phone-modal user-modal" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+        <header class="phone-modal-header"><div><div class="eyebrow" id="userModalKicker">Nuevo usuario</div><h2 id="userModalTitle">Registrar usuario</h2></div><button class="phone-close" id="userClose" type="button" aria-label="Cerrar">×</button></header>
+        <form id="userForm" autocomplete="off"><input type="hidden" id="userId">
+          <div class="phone-form-grid">
+            <label>Usuario *<input id="userUser" required maxlength="50" pattern="[A-Za-z0-9._\-]{3,50}" autocapitalize="none" spellcheck="false" placeholder="Ej. tecnico1"></label>
+            <label>Nombre *<input id="userName" required minlength="2" maxlength="100" placeholder="Ej. Juan Pérez"></label>
+            <label><span id="userPassLabel">Contraseña *</span><input id="userPass" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres, letras y números"></label>
+            <label>Repetir contraseña<input id="userPass2" type="password" autocomplete="new-password" placeholder="Repetí la contraseña"></label>
+            <label class="full-field confirm-field">Tu contraseña actual *<input id="userActual" type="password" required autocomplete="current-password" placeholder="Para confirmar que sos vos"></label>
+          </div>
+          <p class="user-form-error" id="userError" role="alert"></p>
+          <div class="phone-form-actions"><button class="phone-secondary-btn" id="userCancel" type="button">Cancelar</button><button class="admin-primary-btn" type="submit" id="userSubmit">Registrar usuario</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+</div>
+
+<nav class="admin-tabbar" aria-label="Navegación rápida">
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#inicio"/></svg><span>Inicio</span></a>
+  <a href="telefonos.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#telefono"/></svg><span>Teléfonos</span></a>
+  <a href="inventario.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#inventario"/></svg><span>Inventario</span></a>
+  <a href="garantias.html"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#garantia"/></svg><span>Garantías</span></a>
+  <button type="button" data-nav-toggle aria-label="Más opciones" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../img/iconos.svg#mas-opciones"/></svg><span>Más</span></button>
+</nav>
+
+<script src="../js/comun/api.js"></script>
+<script src="../js/comun/efectos.js"></script>
+<script src="../js/panel/usuarios.js"></script>
+<script src="../js/panel/menu.js"></script>
+<script src="../js/comun/movimiento.js"></script>
+</body>
+</html>

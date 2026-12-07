@@ -14,7 +14,7 @@
     result.textContent="Consultando…";
     try{
       const phone=await api.pedir(`telefonos/consulta.php?codigo=${encodeURIComponent(code)}`);
-      result.innerHTML=`<div class="lookup-result-top"><strong>ESTADO DE TU EQUIPO</strong><span class="lookup-status">${escapeHTML(phone.status)}</span></div><div class="lookup-result-meta"><div><span>Equipo</span><br><strong>${escapeHTML(phone.brand)} ${escapeHTML(phone.model)}</strong></div><div><span>Servicio reportado</span><br><strong>${escapeHTML(phone.problem)}</strong></div><div><span>Fecha de recepción</span><br><strong>${date(phone.received)}</strong></div></div>`;
+      result.innerHTML=`<div class="lookup-result-top"><strong>ESTADO DE TU EQUIPO</strong><span class="lookup-status">${escapeHTML(phone.status)}</span></div><div class="lookup-result-meta"><div><span>Equipo</span><br><strong>${escapeHTML(phone.brand)} ${escapeHTML(phone.model)}</strong></div><div><span>Reparación</span><br><strong>${escapeHTML(phone.repair||"Por definir")}</strong></div><div><span>Fecha de recepción</span><br><strong>${date(phone.received)}</strong></div></div>`;
     }catch(err){
       result.className="repair-lookup-result is-error";
       result.textContent=err.message==="No encontramos una reparación con ese código."
